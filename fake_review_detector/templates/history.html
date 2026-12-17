@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Prediction History | VeriReview AI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 fade-up">
+            <div>
+                <h2 class="fw-bold mb-1">Prediction History</h2>
+                <p class="text-muted-custom mb-0">Browse, search, manage, or export all analyzed reviews.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('download_csv') }}" class="btn btn-success rounded-3">
+                    <i class="fa-solid fa-file-csv me-2"></i>Download CSV
+                </a>
+                <a href="{{ url_for('detect') }}" class="btn btn-primary rounded-3">
+                    <i class="fa-solid fa-plus me-2"></i>Analyze Review
+                </a>
+            </div>
+        </div>
+
+        <div class="glass-card p-4 fade-up">
+            <div class="row g-3 mb-3 align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="historySearch" class="form-control" placeholder="Search review text, prediction, or date...">
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end small text-muted-custom font-mono">
+                    Showing <span id="visibleCount">{{ records | length }}</span> record(s)
+                </div>
+            </div>
+
+            {% if records %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Review</th>
+                            <th>Prediction</th>
+                            <th class="text-end">Confidence</th>
+                            <th class="text-end">Trust Score</th>
+                            <th>Date</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in records %}
+                        <tr>
+                            <td class="font-mono small">#{{ row['id'] }}</td>
+                            <td style="max-width: 380px;">
+                                <div class="text-truncate" title="{{ row['review'] }}">{{ row['review'] }}</div>
+                            </td>
+                            <td>
+                                {% if row['prediction'] == 'Fake Review' %}
+                                    <span class="badge bg-danger-subtle text-danger fw-semibold px-2 py-1">Fake Review</span>
+                                {% else %}
+                                    <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1">Genuine Review</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end font-mono">{{ row['confidence'] }}%</td>
+                            <td class="text-end font-mono">{{ row['trust_score'] }}</td>
+                            <td class="font-mono small text-muted-custom text-nowrap">{{ row['date'] }}</td>
+                            <td class="text-end">
+                                <form action="{{ url_for('delete_record', record_id=row['id']) }}" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-3" title="Delete record">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fa-regular fa-folder-open fs-1 text-muted-custom mb-3"></i>
+                <h5>No Predictions Recorded Yet</h5>
+                <p class="text-muted-custom mb-3">Submit a review in the AI Detector to see your analysis history here.</p>
+                <a href="{{ url_for('detect') }}" class="btn btn-primary rounded-3">Start Detection</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

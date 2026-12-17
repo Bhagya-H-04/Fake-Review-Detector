@@ -1,0 +1,174 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #f0f6ff 0%, #e4efff 50%, #f8fafc 100%);
+    --card-bg: rgba(255, 255, 255, 0.82);
+    --card-border: rgba(37, 99, 235, 0.14);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --nav-bg: rgba(255, 255, 255, 0.86);
+    --surface-subtle: #f1f5f9;
+    --accent-blue: #2563eb;
+}
+
+[data-bs-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #070d1b 0%, #0f172a 55%, #091326 100%);
+    --card-bg: rgba(15, 23, 42, 0.82);
+    --card-border: rgba(96, 165, 250, 0.18);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --nav-bg: rgba(15, 23, 42, 0.88);
+    --surface-subtle: rgba(30, 41, 59, 0.8);
+    --accent-blue: #60a5fa;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.app-body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.font-mono {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.text-muted-custom {
+    color: var(--text-muted);
+}
+
+.text-primary-accent {
+    color: var(--accent-blue);
+}
+
+/* Navbar */
+.glass-nav {
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-blue) !important;
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(37, 99, 235, 0.12);
+}
+
+.feature-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--accent-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.preview-box,
+.metric-tile,
+.highlighted-review-box,
+.recommendation-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--card-border);
+}
+
+.custom-textarea {
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Verdict Highlighting */
+.verdict-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+}
+
+.suspicious-highlight {
+    background-color: rgba(245, 158, 11, 0.32);
+    color: inherit;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Footer */
+.app-footer {
+    border-top: 1px solid var(--card-border);
+    background: var(--nav-bg);
+}
+
+.footer-link {
+    text-decoration: none;
+    color: var(--text-muted);
+}
+
+.footer-link:hover {
+    color: var(--accent-blue);
+}
+
+/* Fade Animation */
+.fade-up {
+    animation: fadeUpAnim 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeUpAnim {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

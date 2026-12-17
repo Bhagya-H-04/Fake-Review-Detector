@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard | VeriReview AI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 fade-up">
+            <div>
+                <h2 class="fw-bold mb-1">Analytics Dashboard</h2>
+                <p class="text-muted-custom mb-0">Live statistics across all analyzed reviews stored in SQLite.</p>
+            </div>
+            <a href="{{ url_for('detect') }}" class="btn btn-primary rounded-3">
+                <i class="fa-solid fa-plus me-2"></i>New Detection
+            </a>
+        </div>
+
+        <!-- 5 Statistics Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-4 col-xl fade-up">
+                <div class="glass-card p-4 h-100">
+                    <div class="small text-muted-custom mb-1">Total Reviews</div>
+                    <div class="fs-2 fw-bold font-mono counter-value" data-target="{{ total_reviews }}">{{ total_reviews }}</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl fade-up">
+                <div class="glass-card p-4 h-100">
+                    <div class="small text-muted-custom mb-1">Fake Reviews</div>
+                    <div class="fs-2 fw-bold font-mono text-danger counter-value" data-target="{{ fake_reviews }}">{{ fake_reviews }}</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl fade-up">
+                <div class="glass-card p-4 h-100">
+                    <div class="small text-muted-custom mb-1">Genuine Reviews</div>
+                    <div class="fs-2 fw-bold font-mono text-success counter-value" data-target="{{ genuine_reviews }}">{{ genuine_reviews }}</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-6 col-xl fade-up">
+                <div class="glass-card p-4 h-100">
+                    <div class="small text-muted-custom mb-1">Average Trust Score</div>
+                    <div class="fs-2 fw-bold font-mono text-primary">{{ avg_trust }}</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl fade-up">
+                <div class="glass-card p-4 h-100">
+                    <div class="small text-muted-custom mb-1">Average Confidence</div>
+                    <div class="fs-2 fw-bold font-mono">{{ avg_confidence }}%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row g-4">
+            <div class="col-lg-5 fade-up">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-3">Fake vs Genuine Distribution</h5>
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 fade-up">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-3">Daily Predictions</h5>
+                    <div class="chart-container">
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const fakeCount = {{ fake_reviews | tojson }};
+    const genuineCount = {{ genuine_reviews | tojson }};
+    const dailyLabels = {{ daily_labels | tojson }};
+    const dailyGenuine = {{ daily_genuine | tojson }};
+    const dailyFake = {{ daily_fake | tojson }};
+
+    const pieCtx = document.getElementById("distributionChart");
+    if (pieCtx) {
+        new Chart(pieCtx, {
+            type: "pie",
+            data: {
+                labels: ["Genuine Reviews", "Fake Reviews"],
+                datasets: [{
+                    data: [genuineCount || 0, fakeCount || 0],
+                    backgroundColor: ["#16a34a", "#dc2626"],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    const barCtx = document.getElementById("dailyChart");
+    if (barCtx) {
+        new Chart(barCtx, {
+            type: "bar",
+            data: {
+                labels: dailyLabels,
+                datasets: [
+                    {
+                        label: "Genuine",
+                        data: dailyGenuine,
+                        backgroundColor: "#16a34a",
+                        borderRadius: 6
+                    },
+                    {
+                        label: "Fake",
+                        data: dailyFake,
+                        backgroundColor: "#dc2626",
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 } }
+                },
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

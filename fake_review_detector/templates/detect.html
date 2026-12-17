@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Detect Fake Review | VeriReview AI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 fade-up">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+                        <div>
+                            <h2 class="fw-bold mb-1">Review Authenticity Analyzer</h2>
+                            <p class="text-muted-custom mb-0">Paste any online product, hotel, restaurant, or service review below.</p>
+                        </div>
+                    </div>
+
+                    {% if error %}
+                    <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>{{ error }}</span>
+                    </div>
+                    {% endif %}
+
+                    <form id="detectForm" action="{{ url_for('detect') }}" method="POST" novalidate>
+                        <div class="mb-3">
+                            <label for="reviewInput" class="form-label fw-semibold">Review Text</label>
+                            <textarea
+                                id="reviewInput"
+                                name="review"
+                                class="form-control form-control-lg custom-textarea"
+                                rows="7"
+                                placeholder="Paste review here..."
+                                required
+                            ></textarea>
+                            <div class="d-flex justify-content-between mt-2 small text-muted-custom">
+                                <span id="formError" class="text-danger d-none">Please enter at least 5 characters before analyzing.</span>
+                                <span class="ms-auto font-mono"><span id="liveCharCount">0</span> characters</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Sample Presets -->
+                        <div class="mb-4">
+                            <span class="small fw-semibold text-muted-custom d-block mb-2">Load Sample Review:</span>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-outline-secondary btn-sm sample-btn"
+                                    data-sample="Bought this wireless mouse for my home office last month. Tracking is accurate on my wooden desk and clicks are quiet, though the charging cable feels a bit short.">
+                                    Genuine Electronics Review
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm sample-btn"
+                                    data-sample="BEST PRODUCT EVER!! 100% AMAZING quality and FREE bonus gift!! Limited offer, guaranteed instant perfection, highly recommended to everyone!! BUY NOW!!">
+                                    Suspicious Promotional Review
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm sample-btn"
+                                    data-sample="Stayed two nights at this hotel near the station. Room linens were clean and front desk staff were helpful, but street traffic was noticeable after midnight.">
+                                    Genuine Hotel Review
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="d-grid d-sm-flex gap-3">
+                            <button id="analyzeBtn" type="submit" class="btn btn-primary btn-lg px-5 rounded-3 fw-semibold">
+                                <span id="btnText"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Analyze Review</span>
+                                <span id="btnSpinner" class="d-none">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                    Analyzing with AI...
+                                </span>
+                            </button>
+                            <button type="button" id="clearBtn" class="btn btn-outline-secondary btn-lg px-4 rounded-3">
+                                Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

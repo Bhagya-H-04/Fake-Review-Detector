@@ -1,0 +1,6 @@
+{
+  "name": "AI-Based Fake Review Detection System",
+  "description": "Identify suspicious or misleading online product and service reviews using TF-IDF, Logistic Regression, Trust Scoring, and Spam Analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

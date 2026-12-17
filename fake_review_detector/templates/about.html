@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}About | VeriReview AI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="mb-5 fade-up">
+            <h2 class="fw-bold mb-2">About the System</h2>
+            <p class="text-muted-custom">Architecture, machine learning methodology, and roadmap behind the AI-Based Fake Review Detection System.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6 fade-up">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-bullseye me-2 text-primary"></i>Problem Statement</h5>
+                    <p class="text-muted-custom mb-0">
+                        Modern e-commerce, hospitality, and service platforms rely heavily on customer reviews to guide purchasing decisions.
+                        However, coordinated spam campaigns and synthetic promotional reviews mislead buyers and erode platform trust.
+                        This project identifies deceptive reviews automatically using supervised NLP classification and behavioral text heuristics.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6 fade-up">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-list-check me-2 text-success"></i>Objectives</h5>
+                    <ul class="text-muted-custom mb-0 ps-3">
+                        <li class="mb-2">Classify online reviews into Genuine or Fake categories in real time.</li>
+                        <li class="mb-2">Quantify review reliability using a multi-factor 0–100 Trust Score.</li>
+                        <li class="mb-2">Highlight spam triggers, advertising phrases, and abnormal formatting.</li>
+                        <li>Persist audit trails in SQLite with visual analytics and CSV exports.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6 fade-up">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-layer-group me-2 text-info"></i>Technology Stack</h5>
+                    <ul class="text-muted-custom mb-0 ps-3">
+                        <li class="mb-2"><strong>Frontend:</strong> HTML5, CSS3, Bootstrap 5, JavaScript, Chart.js, Font Awesome</li>
+                        <li class="mb-2"><strong>Backend:</strong> Python 3 &amp; Flask Web Framework</li>
+                        <li class="mb-2"><strong>Machine Learning:</strong> Scikit-Learn, Pandas, NumPy, Joblib, NLTK, TextBlob</li>
+                        <li><strong>Database:</strong> SQLite (<code>reviews.db</code>)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6 fade-up">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-brain me-2 text-warning"></i>Machine Learning Algorithm</h5>
+                    <p class="text-muted-custom mb-2">
+                        Reviews are normalized (lowercasing, punctuation stripping, stopword removal) and transformed into
+                        <strong>TF-IDF (Term Frequency–Inverse Document Frequency)</strong> unigram and bigram feature vectors.
+                    </p>
+                    <p class="text-muted-custom mb-0">
+                        A <strong>Logistic Regression</strong> classifier learns probabilistic decision boundaries across 600 labeled reviews
+                        spanning Amazon, Restaurants, Hotels, Mobiles, Laptops, Movies, Food Delivery, Hospitals, Travel, and Shopping.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 fade-up">
+                <div class="glass-card p-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-rocket me-2 text-primary"></i>Future Scope</h5>
+                    <div class="row g-3 text-muted-custom">
+                        <div class="col-md-4">
+                            <strong>Transformer Embeddings</strong>
+                            <p class="small mb-0">Upgrade to BERT / RoBERTa fine-tuning for deeper contextual understanding and sarcasm detection.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Browser Extension</strong>
+                            <p class="small mb-0">Inspect live Amazon, Yelp, and Google Maps reviews directly inside the shopper's browser tab.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Reviewer Behavioral Signals</strong>
+                            <p class="small mb-0">Incorporate verified purchase flags, posting burst timestamps, and reviewer network graphs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}AI-Based Fake Review Detection System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 fade-up">
+                <h1 class="display-4 fw-bold hero-title mb-3">
+                    AI-Based Fake Review Detection System
+                </h1>
+                <p class="lead hero-subtitle mb-4">
+                    Identify fake product and service reviews using Artificial Intelligence.
+                    <span id="typingText" class="d-block mt-2 fw-semibold text-primary-accent"></span>
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('detect') }}" class="btn btn-primary btn-lg px-4 py-2 rounded-3 fw-semibold shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass-chart me-2"></i>Start Detection
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary btn-lg px-4 py-2 rounded-3 fw-semibold">
+                        <i class="fa-solid fa-chart-pie me-2"></i>View Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 fade-up">
+                <div class="glass-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-semibold"><i class="fa-solid fa-microchip me-2 text-primary"></i>Live Linguistic Screening</span>
+                        <span class="small text-muted-custom font-mono">TF-IDF + LogReg</span>
+                    </div>
+                    <div class="preview-box p-3 rounded-3 mb-3">
+                        <p class="small mb-2 fw-medium">"BEST wireless mouse EVER!! 100% AMAZING quality and FREE shipping!! Buy now limited offer!!"</p>
+                        <div class="d-flex justify-content-between small font-mono">
+                            <span class="text-danger fw-bold"><i class="fa-solid fa-triangle-exclamation me-1"></i>Fake Review</span>
+                            <span>Trust: 14.2 / 100</span>
+                        </div>
+                    </div>
+                    <div class="preview-box p-3 rounded-3">
+                        <p class="small mb-2 fw-medium">"Arrived in two days and tracks smoothly on a wooden desk. Scroll wheel is quiet, though cable is short."</p>
+                        <div class="d-flex justify-content-between small font-mono">
+                            <span class="text-success fw-bold"><i class="fa-solid fa-circle-check me-1"></i>Genuine Review</span>
+                            <span>Trust: 91.8 / 100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5 fade-up">
+            <h2 class="fw-bold mb-2">Core Detection Capabilities</h2>
+            <p class="text-muted-custom">Six integrated analysis engines evaluating every submitted review.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 fade-up">
+                <div class="glass-card feature-card p-4 h-100">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-robot"></i></div>
+                    <h5 class="fw-bold">AI Detection</h5>
+                    <p class="text-muted-custom mb-0">Uses TF-IDF vectorization and Logistic Regression trained across 10 product and service sectors.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-up">
+                <div class="glass-card feature-card p-4 h-100">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-shield-check"></i></div>
+                    <h5 class="fw-bold">Trust Score</h5>
+                    <p class="text-muted-custom mb-0">Generates a 0–100 reliability index factoring confidence, word depth, repetition, and formatting.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-up">
+                <div class="glass-card feature-card p-4 h-100">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-bullhorn"></i></div>
+                    <h5 class="fw-bold">Spam Analysis</h5>
+                    <p class="text-muted-custom mb-0">Flags excessive capitalization, exclamation spikes, repeated terms, emojis, and hype triggers.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-up">
+                <div class="glass-card feature-card p-4 h-100">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-face-smile"></i></div>
+                    <h5 class="fw-bold">Sentiment Analysis</h5>
+                    <p class="text-muted-custom mb-0">Evaluates polarity as Positive, Negative, or Neutral with clear visual indicators.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-up">
+                <div class="glass-card feature-card p-4 h-100">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-database"></i></div>
+                    <h5 class="fw-bold">Review History</h5>
+                    <p class="text-muted-custom mb-0">Stores every prediction automatically in SQLite with instant keyword search and CSV export.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 fade-up">
+                <div class="glass-card feature-card p-4 h-100">
+                    <div class="feature-icon mb-3"><i class="fa-solid fa-bolt"></i></div>
+                    <h5 class="fw-bold">Fast Prediction</h5>
+                    <p class="text-muted-custom mb-0">Sub-second inference pipeline loads serialized Joblib artifacts for real-time screening.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
